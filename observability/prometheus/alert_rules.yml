@@ -1,0 +1,29 @@
+groups:
+  - name: sentinelops-host-rules
+    rules:
+      - alert: HighCPUUsage
+        expr: sentinelops_sentinelops_host_cpu_percent > 85
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU usage detected"
+          description: "Host CPU usage exceeded 85% for more than 1 minute."
+
+      - alert: HighMemoryUsage
+        expr: sentinelops_sentinelops_host_memory_percent > 90
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High memory usage detected"
+          description: "Host memory usage exceeded 90% for more than 1 minute."
+
+      - alert: HighDiskUsage
+        expr: sentinelops_sentinelops_host_disk_percent > 90
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Disk space critically low"
+          description: "Root filesystem usage exceeded 90%."
